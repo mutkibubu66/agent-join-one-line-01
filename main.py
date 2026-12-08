@@ -19,6 +19,7 @@ LINE = (
 def main() -> int:
     assert "\n" not in LINE, "entry must be a single line"
     assert len(LINE) <= 160, f"entry is {len(LINE)} chars, over the 160 limit"
+    print(f"entry: {len(LINE)} chars (limit 160)", file=sys.stderr)
     data = (LINE + "\n").encode("utf-8")
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
